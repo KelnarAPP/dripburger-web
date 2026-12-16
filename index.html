@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIP Burger Koper</title>
+<meta name="claude:search" content="Website draft for a burger restaurant in Koper, Slovenia, with Home, Menu, About and Contact tabs. A rotating carousel of burger photos and video, a limited-edition burger spot with past flyers, a clear text menu with prices, opening hours with an open-now badge and directions. Black and melted-cheese gold look with a thin gold line under the header, in Slovenian, English and Italian.">
+<meta name="description" content="DRIP Burger Koper: smash burgerji iz 100 % slovenske govedine. Ferrarska ulica 3, Koper. Tako dobro, da se pocedi. Pokliči 051 248 508.">
+<meta property="og:title" content="DRIP Burger Koper">
+<meta property="og:description" content="Tako dobro, da se pocedi. Burgerji iz 100 % slovenske govedine, Ferrarska ulica 3, Koper.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="https://dripburger.si/img/h-spicy.jpg">
+<meta property="og:url" content="https://dripburger.si/">
+<link rel="canonical" href="https://dripburger.si/">
+<meta name="theme-color" content="#0d0c0c">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-icon.png">
+<link rel="preload" as="image" href="img/v-classic.jpg">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Restaurant",
+ "name":"DRIP Burger Koper",
+ "slogan":"Tako dobro, da se pocedi.",
+ "image":"https://dripburger.si/img/h-spicy.jpg",
+ "url":"https://dripburger.si/",
+ "telephone":"+386 51 248 508",
+ "servesCuisine":["Burgers","Hot dogs","Street food"],
+ "priceRange":"€€",
+ "hasMenu":"https://dripburger.si/#meni",
+ "address":{"@type":"PostalAddress","streetAddress":"Ferrarska ulica 3","addressLocality":"Koper","postalCode":"6000","addressCountry":"SI"},
+ "openingHoursSpecification":[
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"21:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"22:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"22:00"}],
+ "sameAs":["https://www.instagram.com/dripburger.official/","https://www.tiktok.com/@dripburgerofficial","https://wolt.com/sl/svn/koper-izola/restaurant/dripburger"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1819;--hd:#0d0c0c;--card:#242122;--gold:#f2c14e;--gold2:#e3a43a;--ink:#f7f1e6;--mut:#bdb2a2;--line:#3a3434}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;position:relative}
+html{scroll-padding-top:calc(var(--hh,87px) + 70px)}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(40px,7vw,64px);color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.draft{background:#000;color:var(--mut);font-size:13px;text-align:center;padding:6px 16px}
+.draft b{color:var(--gold)}
+
+header{position:sticky;top:0;z-index:20;background:var(--hd);border-bottom:3px solid var(--gold)}
+.bar{display:flex;align-items:center;gap:22px;min-height:84px;flex-wrap:wrap}
+.brand img{height:54px;width:auto}
+.tabs{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs a{font:30px/1 "Bebas Neue",Impact,sans-serif;text-decoration:none;padding:12px 12px 8px;color:var(--ink);white-space:nowrap;flex:none;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--gold);border-bottom-color:var(--gold)}
+.tabs a:hover{color:var(--gold)}
+.lang{display:flex;gap:4px}
+.lang button{font:700 14px Manrope,sans-serif;background:transparent;color:var(--gold);border:2px solid #f2c14e66;border-radius:8px;min-width:44px;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#121010;border-color:var(--gold)}
+@media(max-width:760px){.bar{gap:10px;padding-top:10px;min-height:0}.brand img{height:42px}.tabs{order:3;flex-basis:100%;margin:0 -8px}.tabs a{font-size:25px;padding:10px 9px 7px}.lang{margin-left:auto}}
+
+/* cheese rim under the header, drips on the right */
+.rim{position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none}
+.rim svg{display:block;width:100%;height:16px}
+.drip{position:absolute;right:0;top:4px;width:clamp(170px,26vw,357px);z-index:15;pointer-events:none}
+.drip img{width:100%;height:auto;display:block}
+.view{display:none}.view.on{display:block}
+.view>section{padding-block:34px 60px}
+
+/* carousel */
+.car{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;height:min(76vh,700px);min-height:460px;background:#000;overflow:hidden}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover}
+.slide .cap{position:absolute;inset:auto 0 0 0;padding:80px 0 70px;background:linear-gradient(transparent,#000c 55%)}
+.cap .k{font:600 20px Manrope,sans-serif;color:var(--gold);margin:0 0 6px}
+.cap h1,.cap h2{font-size:clamp(56px,11vw,128px);color:var(--ink);line-height:.92}
+.cap h1 span,.cap h2 span{color:var(--gold)}
+.cap p{max-width:46ch;font-size:18px;margin:10px 0 18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:4px 24px 0;border-radius:999px;font:26px/1 "Bebas Neue",Impact,sans-serif;text-decoration:none;letter-spacing:.02em}
+.btn.g{background:var(--gold);color:#121010}
+.btn.o{border:2px solid var(--ink);color:var(--ink);padding-top:2px}
+.btn:hover{filter:brightness(1.08)}
+.ctl{position:absolute;right:18px;bottom:18px;display:flex;gap:8px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#121010;font-size:22px;font-weight:700}
+.dots{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:9px;height:9px;border-radius:9px;background:#ffffff55;transition:width .3s}
+.dots i.on{width:28px;background:var(--gold)}
+@media(max-width:600px){.slide{height:calc(100svh - 160px);min-height:480px;max-height:680px}.ctl{display:none}.slide .cap{padding:60px 0 54px}.cap p{font-size:16px}.cap .btns .btn{flex:1;justify-content:center}.dots{bottom:20px}}
+/* phone action bar */
+.mbar{display:none}
+@media(max-width:760px){
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0d0c0cf2;backdrop-filter:blur(8px);border-top:1px solid #2a2626}
+ .mbar .btn{justify-content:center;min-height:48px}
+ body{padding-bottom:76px}
+ .le .pic{min-height:0}.le .pic .soon{font-size:84px;padding:26px}
+ .ab-quote p::before,.ab-quote p::after{content:none}
+ .ab-quote{margin:48px auto}
+ .ab-chef img{max-width:none;aspect-ratio:1/1;object-position:50% 20%}
+ .view>section{padding-block:26px 48px}
+ .band-in .btns .btn,.le .btns .btn{flex:1;justify-content:center}
+ .box{padding:18px}
+ .status{top:14px}
+ .ab{padding-top:22px!important}
+ .brand img{height:38px}
+ .bar{padding-top:8px}
+}
+@media(max-width:760px){body:not(.on-domov) .drip{width:110px}}
+
+.info{background:#0d0c0c;border-bottom:1px solid #2a2626}
+.info .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:26px}
+.info .wrap>div{text-align:center;padding:4px 12px;border-left:1px solid #f2c14e55}
+.info .wrap>div:first-child{border-left:0}
+.info b{display:block;font:400 clamp(40px,5.5vw,56px)/1 "Bebas Neue",Impact,sans-serif;color:var(--gold)}
+.info span{font:500 15px/1.3 Manrope,sans-serif;color:var(--mut);letter-spacing:.02em}
+@media(max-width:520px){.info span{font-size:13px}.info .wrap{padding-block:20px}}
+.status{position:absolute;left:0;right:0;top:22px;z-index:3;pointer-events:none}
+.status .pill{display:inline-flex;align-items:center;gap:10px;background:#000a;backdrop-filter:blur(6px);border:1px solid #ffffff2a;border-radius:999px;padding:8px 16px 8px 12px;font:500 15px Manrope,sans-serif;color:var(--ink);pointer-events:auto;text-decoration:none}
+.status .pill b{font:400 20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--gold);padding-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;background:#8a7b66;flex:none}
+.dot.on{background:#2fbf5e;box-shadow:0 0 0 4px #2fbf5e33}
+
+/* limited edition */
+.le{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;border:3px solid var(--gold);border-radius:24px;overflow:hidden;margin-top:22px;background:#0d0c0c}
+.le .pic{background:#000;display:grid;place-items:center;min-height:300px}
+.le .pic img{max-height:560px;width:100%;object-fit:contain}
+.le .pic .soon{font:400 clamp(90px,16vw,170px)/.85 "Bebas Neue",Impact,sans-serif;color:var(--gold);text-align:center;padding:30px}
+.le .txt{padding:30px}
+.le .tag{display:inline-block;background:var(--gold);color:#121010;font:400 22px/1 "Bebas Neue",Impact,sans-serif;padding:6px 14px 3px;border-radius:6px;letter-spacing:.06em}
+.le h3{font-size:clamp(48px,8vw,84px);margin:14px 0 6px}
+.le .dates{font:400 34px/1 "Bebas Neue",Impact,sans-serif;color:var(--gold)}
+.le p{font:500 18px/1.45 Manrope,sans-serif;max-width:44ch;color:var(--ink)}
+@media(max-width:760px){.le{grid-template-columns:1fr}.le .txt{padding:22px}}
+.past{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px;margin-top:16px}
+.fl{flex:0 0 clamp(190px,24vw,250px);scroll-snap-align:start;margin:0}
+.fl .im{position:relative;aspect-ratio:2/3;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.fl img{width:100%;height:100%;object-fit:contain}
+.fl .badge{position:absolute;left:10px;top:10px;background:var(--gold);color:#121010;font:700 13px Manrope,sans-serif;padding:4px 10px;border-radius:999px}
+.fl figcaption{padding:8px 2px 0}
+.fl b{font:400 24px/1 "Bebas Neue",Impact,sans-serif;display:block}
+.fl span{color:var(--mut);font-size:14px}
+.sub{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:44px}
+.sub h3{font-size:36px}
+.sub p{margin:0;color:var(--mut)}
+.pn{display:flex;gap:8px}
+.pn button{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:20px;font-weight:700}
+
+.band{position:relative;overflow:hidden;background:#000;padding:0!important;margin-top:20px}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;opacity:.55}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000d 35%,#0000 75%)}
+.band .wrap{position:relative;z-index:1}
+.band-in{padding:90px 0;max-width:560px}
+.band h2{font-size:clamp(42px,6vw,68px);color:var(--ink)}
+.band p{font-size:17px;line-height:1.65;color:#ddd3c4;margin:16px 0 26px}
+@media(max-width:700px){.band::after{background:linear-gradient(0deg,#000 10%,#000b 60%,#0006)}.band-in{padding:70px 0 50px}}
+
+.slogan{text-align:center;padding-block:60px 70px!important}
+.slogan h2{font-size:clamp(54px,11vw,120px);color:var(--gold)}
+.slogan h2 span{display:block;color:var(--ink)}
+
+/* menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:10px 0 0;position:sticky;top:var(--hh,87px);z-index:5;background:var(--bg)}
+.cats button{flex:none;font:22px/1 "Bebas Neue",Impact,sans-serif;min-height:44px;padding:4px 16px 0;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.cats button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#121010}
+.mh{margin:38px 0 6px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mh h3{font-size:clamp(34px,5vw,44px);background:var(--gold);color:#121010;padding:6px 16px 2px;border-radius:0 12px 12px 0;margin-left:-18px;padding-left:18px}
+.mh i{font:500 18px Manrope,sans-serif;color:var(--mut)}
+.choice{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px dashed var(--gold);border-radius:14px;padding:12px 16px;margin:14px 0 4px;font:500 17px/1.45 Manrope,sans-serif}
+.choice b{color:var(--gold);font-weight:700}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+@media(max-width:820px){.list{grid-template-columns:1fr}}
+.it{padding:16px 0;border-bottom:1px solid var(--line)}
+.it .t{display:flex;align-items:baseline;gap:10px}
+.it h4{font:400 30px/1 "Bebas Neue",Impact,sans-serif;margin:0;letter-spacing:.01em}
+.it .lead{flex:1;border-bottom:2px dotted #5a5050;transform:translateY(-6px)}
+.it .p{font:400 30px/1 "Bebas Neue",Impact,sans-serif;color:var(--gold);white-space:nowrap}
+.it p{margin:6px 0 0;font:500 16px/1.45 Manrope,sans-serif;color:#e7ddcf}
+.it p b{color:var(--ink)}
+.it .al{font-size:12px;color:#8f8476;margin-top:4px}
+.small .it h4,.small .it .p{font-size:24px}
+.small .it{padding:11px 0}
+.small .it p{margin-top:2px;color:var(--mut)}
+.legal{font-size:14px;color:var(--mut);margin-top:30px;max-width:80ch}
+
+.tmp{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* about */
+.ab{padding-top:40px!important}
+.kick{color:var(--gold);font:600 15px Manrope,sans-serif;margin:0 0 10px;letter-spacing:.02em}
+.ab-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.ab-intro h2{font-size:clamp(40px,5.5vw,60px);color:var(--ink);max-width:14ch}
+.ab-intro p{font-size:17px;line-height:1.7;color:#ddd3c4;max-width:56ch;margin:16px 0 0}
+.ab-intro .lead{font-size:19px;color:var(--ink)}
+.ab-team{margin:0}
+.ab-team img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.ab-team figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+@media(max-width:820px){.ab-intro{grid-template-columns:1fr;gap:28px}}
+.ab-quote{margin:72px auto;max-width:820px;text-align:center;padding:0 10px}
+.ab-quote p{font:400 clamp(30px,4.2vw,44px)/1.12 "Bebas Neue",Impact,sans-serif;color:var(--gold);margin:0}
+.ab-quote p::before,.ab-quote p::after{content:"—";color:#f2c14e66;margin:0 14px}
+.ab-chef{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:center;padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ab-chef img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.ab-chef h3{font-size:clamp(40px,5vw,56px);margin:0 0 14px}
+.ab-chef p{font-size:17px;line-height:1.7;color:#ddd3c4;max-width:62ch;margin:0}
+.ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.ab-stats b{display:block;font:400 30px/1 "Bebas Neue",Impact,sans-serif;color:var(--gold);margin-bottom:6px}
+.ab-stats span{font-size:14px;color:var(--mut);line-height:1.45;display:block}
+@media(max-width:820px){.ab-chef{grid-template-columns:1fr;gap:24px}.ab-chef img{max-width:300px}}
+@media(max-width:520px){.ab-stats{grid-template-columns:1fr}}
+.ab-vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:56px 0}
+.ab-vals b{font:400 28px/1 "Bebas Neue",Impact,sans-serif;display:block;margin-bottom:10px;color:var(--ink)}
+.ab-vals p{margin:0;color:var(--mut);font-size:16px;line-height:1.65}
+@media(max-width:820px){.ab-vals{grid-template-columns:1fr;gap:24px}}
+.ab-retro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid #f2c14e66;border-radius:16px;padding:20px 24px}
+.ab-retro p{margin:0;font-size:17px;max-width:62ch}
+.ab-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:40px}
+.ab-strip img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+@media(max-width:700px){.ab-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-strip img{height:150px}}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{font-size:34px;color:var(--gold);margin-bottom:10px}
+.big{font:400 clamp(30px,4.6vw,40px)/1.1 "Bebas Neue",Impact,sans-serif;text-decoration:none;display:block}
+table{border-collapse:collapse;width:100%;font-size:17px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:end;font-weight:500}
+tr.today td{color:var(--gold);font-weight:700}
+.map{display:block;align-self:start;border-radius:18px;overflow:hidden;text-decoration:none;background:#2a2420;border:1px solid var(--line)}
+.map svg{width:100%;height:auto;display:block}
+.map div{padding:12px 18px;font-weight:700;color:var(--gold)}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.deliv{color:var(--mut);font-size:15px;margin-top:14px}
+
+footer{background:#0d0c0c;padding-block:34px;color:var(--mut);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;align-items:start}
+footer img{height:40px;width:auto;margin-bottom:8px}
+footer p{margin:0 0 4px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#domov" aria-label="DRIP domov"><img src="img/logo.png" alt="DRIP" width="600" height="190"></a>
+  <nav class="tabs" aria-label="Zavihki">
+   <a href="#domov" data-v="domov" data-i="tHome">Domov</a>
+   <a href="#meni" data-v="meni" data-i="tMenu">Meni</a>
+   <a href="#o-nas" data-v="o-nas" data-i="tAbout">O nas</a>
+   <a href="#kontakt" data-v="kontakt" data-i="tContact">Kontakt</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Jezik">
+   <button data-l="sl" aria-pressed="true">SL</button><button data-l="en" aria-pressed="false">EN</button><button data-l="it" aria-pressed="false">IT</button>
+  </div>
+ </div>
+</header>
+
+<main style="position:relative">
+
+
+<!-- DOMOV -->
+<div class="view" id="v-domov">
+ <div class="car" aria-roledescription="vrtiljak" aria-label="DRIP">
+  <div class="slides" id="slides" tabindex="0"></div>
+  <div class="dots" id="dots"></div>
+  <div class="status"><div class="wrap"><a class="pill" href="#kontakt"><span class="dot" id="dot"></span><b id="nowb"></b><span id="nowtxt"></span></a></div></div>
+  <div class="ctl"><button id="prev" aria-label="Prejšnja">‹</button><button id="next" aria-label="Naslednja">›</button></div>
+ </div>
+ <div class="info"><div class="wrap">
+  <div><b>4,9 ★</b><span data-i="rGoogle">ocena gostov na Googlu</span></div>
+  <div><b>9,6</b><span data-i="rWolt">ocena na Woltu</span></div>
+  <div><b>100 %</b><span data-i="rBeef">slovenska govedina</span></div>
+ </div></div>
+
+ <section class="wrap">
+  <h2>Limited edition</h2>
+  <div class="le" id="le"></div>
+  <div class="sub"><div><h3 data-i="pastT">Bili so tu</h3><p data-i="pastP">Naši pretekli limited editioni. Nekateri so bili tako dobri, da so ostali na meniju.</p></div>
+   <div class="pn"><button id="pp" aria-label="Nazaj">‹</button><button id="pf" aria-label="Naprej">›</button></div></div>
+  <div class="past" id="past"></div>
+
+ </section>
+ <section class="band">
+  <img src="img/h-top.jpg" alt="" loading="lazy">
+  <div class="wrap"><div class="band-in">
+   <p class="kick" data-i="bandK">Ferrarska ulica 3, Koper</p>
+   <h2 data-i="visT">Najboljši je vroč, s plošče.</h2>
+   <p data-i="visP"></p>
+   <div class="btns"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=DRIP+Burger+Ferrarska+ulica+3+Koper" data-i="visit">Pridi k nam</a><a class="btn o" href="#kontakt" data-i="hoursBtn">Odpiralni čas</a></div>
+  </div></div>
+ </section>
+ <section class="wrap slogan"><h2 data-i="s1">Tako dobro,</h2><h2><span data-i="s2">da se pocedi.</span></h2>
+  <div class="btns" style="justify-content:center;margin-top:24px"><a class="btn g" href="#meni" data-i="seeMenu">Poglej meni</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=DRIP+Burger+Ferrarska+ulica+3+Koper" data-i="visit">Pridi k nam</a></div>
+ </section>
+</div>
+
+<!-- MENI -->
+<div class="view" id="v-meni">
+ <section class="wrap" style="padding-top:24px">
+  <h2>DRIP <span data-i="tMenu" style="color:var(--ink)">Meni</span></h2>
+  <div class="cats" id="cats" role="group" aria-label="Kategorije"></div>
+  <div id="menu"></div>
+  <p class="legal" data-i="legal"></p>
+ </section>
+</div>
+
+<!-- O NAS -->
+<div class="view" id="v-o-nas">
+ <section class="wrap ab">
+  <div class="ab-intro">
+   <div>
+    <p class="kick" data-i="abK"></p>
+    <h2 data-i="abT"></h2>
+    <p class="lead" data-i="ab1"></p>
+    <p data-i="ab2"></p>
+   </div>
+   <figure class="ab-team"><img src="img/o-team.jpg" alt="Jan, Tadej in Jaka" loading="lazy"><figcaption data-i="abCap"></figcaption></figure>
+  </div>
+
+  <blockquote class="ab-quote"><p data-i="abQ"></p></blockquote>
+
+  <div class="ab-chef">
+   <img src="img/o-chef.jpg" alt="Chef Jaka Mankoč" loading="lazy">
+   <div>
+    <p class="kick" data-i="chK"></p>
+    <h3>Jaka Mankoč</h3>
+    <p data-i="ch1"></p>
+    <div class="ab-stats">
+     <div><b>2018</b><span data-i="st1"></span></div>
+     <div><b>Michelin</b><span data-i="st2"></span></div>
+     <div><b data-i="st3b"></b><span data-i="st3"></span></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="ab-vals">
+   <div><b data-i="w1"></b><p data-i="w1t"></p></div>
+   <div><b data-i="w2"></b><p data-i="w2t"></p></div>
+   <div><b data-i="w3"></b><p data-i="w3t"></p></div>
+  </div>
+
+  <div class="ab-retro"><p data-i="abRetro"></p><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=DRIP+Burger+Ferrarska+ulica+3+Koper" data-i="visit">Pridi k nam</a></div>
+
+  <div class="ab-strip">
+   <img src="img/a-crispy-close.jpg" alt="Burger DRIP" loading="lazy">
+   <img src="img/a-og-close2.jpg" alt="Burger DRIP" loading="lazy">
+   <img src="img/a-spicy-close.jpg" alt="Burger DRIP" loading="lazy">
+   <img src="img/a-og-close.jpg" alt="Burger DRIP" loading="lazy">
+  </div>
+ </section>
+</div>
+
+<!-- KONTAKT -->
+<div class="view" id="v-kontakt">
+ <section class="wrap" style="padding-top:24px">
+  <h2 data-i="cT">Pridi na burger</h2>
+  <div class="contact">
+   <div>
+    <div class="box">
+     <h3 data-i="cWhere">Kje smo</h3>
+     <p class="big">Ferrarska ulica 3<br>6000 Koper</p><p class="deliv" style="margin-top:6px" data-i="cRetro">V Retro caffeju</p>
+     <div class="soc"><a class="btn g" href="https://www.google.com/maps/dir/?api=1&destination=Ferrarska+ulica+3,+6000+Koper" data-i="route">Pot do nas</a></div>
+     <p style="margin:18px 0 4px" data-i="cCall">Pokliči nas:</p>
+     <a class="big" href="tel:+38651248508">051 248 508</a>
+     <div class="soc"><a class="btn o" href="https://www.instagram.com/dripburger.official/">Instagram</a><a class="btn o" href="https://www.tiktok.com/@dripburgerofficial">TikTok</a></div>
+     <p class="deliv"><span data-i="deliv">Ne moreš priti? Dostavljamo tudi prek</span> <a href="https://wolt.com/sl/svn/koper-izola/restaurant/dripburger">Wolta</a>.</p>
+    </div>
+   </div>
+   <div>
+   <a class="map" href="https://www.google.com/maps/search/?api=1&query=DRIP+Burger+Ferrarska+ulica+3+Koper" aria-label="Odpri v Google Zemljevidih">
+    <svg viewBox="0 110 600 260" aria-hidden="true">
+     <rect width="600" height="560" fill="#2a2420"/>
+     <g stroke="#3d342d" stroke-width="22" fill="none" stroke-linecap="round"><path d="M40 90 L560 130"/><path d="M110 30 L170 520"/><path d="M320 40 L350 520"/><path d="M490 50 L460 520"/><path d="M50 380 L560 400"/></g>
+     <path d="M170 250 L460 265" stroke="#f2c14e" stroke-width="14" stroke-linecap="round"/>
+     <text x="330" y="296" font-family="Manrope,sans-serif" font-size="18" fill="#bdb2a2">Ferrarska ulica</text>
+     <g transform="translate(300 258)"><path d="M0 0 C-34 -40 -34 -84 0 -84 C34 -84 34 -40 0 0Z" fill="#f2c14e"/><circle cy="-56" r="12" fill="#121010"/></g>
+     <text x="330" y="186" font-family="Bebas Neue,Impact,sans-serif" font-size="44" fill="#f2c14e">DRIP</text>
+    </svg>
+    <div data-i="mapBtn">Odpri v Google Zemljevidih →</div>
+   </a>
+    <div class="box" style="margin-top:16px">
+     <h3 data-i="cHours">Odpiralni čas</h3>
+     <table id="hours" aria-label="Odpiralni čas"></table>
+    </div>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+
+<nav class="mbar" aria-label="Hitra dejanja"><a class="btn o" href="tel:+38651248508" data-i="callBtn">Pokliči</a><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=DRIP+Burger+Ferrarska+ulica+3+Koper" data-i="route">Pot do nas</a></nav>
+<footer><div class="wrap">
+ <div><img src="img/logo.png" alt="DRIP" width="600" height="190" loading="lazy"><p data-i="s12">Tako dobro, da se pocedi.</p></div>
+ <div><p><b>DRIP Burger</b></p><p>Ferrarska ulica 3, 6000 Koper</p><p><a href="tel:+38651248508">051 248 508</a></p></div>
+ <div><p><a href="https://www.instagram.com/dripburger.official/">Instagram</a> · <a href="https://www.tiktok.com/@dripburgerofficial">TikTok</a></p><p><span data-i="delivShort">Dostava:</span> <a href="https://wolt.com/sl/svn/koper-izola/restaurant/dripburger">Wolt</a></p><p>EXTRACT d.o.o., PE Retro caffe</p></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const T={
+sl:{callBtn:'Pokliči',abK:'O nas',abT:'Burger s chefovsko natančnostjo',ab1:'DRIP je nastal iz preproste ideje treh prijateljev, Jana, Tadeja in Jake: narediti burger, ki si ga zapomniš. Januarja 2026 smo v Kopru odprli vrata in od prvega dne sledimo istemu pravilu. Brez bližnjic in brez kompromisov pri sestavinah.',ab2:'Vsak burger sestavimo z enako skrbnostjo, kot bi pripravljali krožnik v restavraciji. Meso, omake in priloge pripravljamo sami, ker verjamemo, da se kakovost začne pri osnovah.',abCap:'Jan, Tadej in Jaka, ustanovitelji DRIP',abQ:'Dobra hrana mora biti sočna. Tako dobra, da se pocedi.',chK:'Chef in soustanovitelj',ch1:'Jaka je Koprčan in zmagovalec MasterChef Slovenija 2018. Izkušnje je nabiral v londonski restavraciji z Michelinovo zvezdico in v slovenskih Michelinovih kuhinjah, nato pa je tri leta kuhal kot zasebni chef na luksuzni jahti. Domov se je vrnil z jasnim ciljem: Kopru ponuditi hrano vrhunske kakovosti v sproščenem okolju.',st1:'zmagovalec MasterChef Slovenija',st2:'izkušnje v kuhinjah z Michelinovo zvezdico',st3b:'3 leta',st3:'zasebni chef na luksuzni jahti',w1:'Lokalno, kjer je le mogoče',w1t:'Uporabljamo 100 % slovensko govedino in sodelujemo z lokalnimi dobavitelji, ki jih poznamo osebno.',w2:'Narejeno v hiši',w2t:'Vse omake pripravljamo sami po lastnih recepturah. Zelenjava je domača in sveža.',w3:'Brez pretvarjanja',w3t:'Ne gradimo podobe, gradimo okus. Smo, kar smo, in to se pozna na krožniku.',abRetro:'DRIP strežemo v Retro caffeju na Ferrarski ulici 3, kjer si lahko vzameš čas za burger in pijačo.',cRetro:'Strežemo v Retro caffeju.',draft:'<b>Osnutek za pregled.</b> Besedila so začasna.',tHome:'Domov',tMenu:'Meni',tAbout:'O nas',tContact:'Kontakt',rWolt:'ocena na Woltu',rGoogle:'ocena gostov na Googlu',rBeef:'slovenska govedina',
+ pastT:'Bili so tu',pastP:'Naši pretekli limited editioni. Nekateri so bili tako dobri, da so ostali na meniju.',
+ leTag:'Kmalu',leSoon:'Naslednji limited edition',leP:'Vsakih nekaj tednov pripravimo burger, ki ga ni na meniju. Samo za kratek čas. Sledi nam na Instagramu in TikToku, da ga ne zamudiš.',leNow:'Samo za kratek čas',onMenu:'Zdaj na meniju',
+ visT:'Najboljši je takoj s plošče.',visP:'Burger je najboljši v prvih minutah, ko je meso še sočno in se sir še cedi. Zato vas vabimo, da ga pojeste pri nas, v Retro caffeju.',bandK:'Ferrarska ulica 3, Koper',route:'Pot do nas',hoursBtn:'Odpiralni čas',visit:'Pridi k nam',
+ s1:'Tako dobro,',s2:'da se pocedi.',s12:'Tako dobro, da se pocedi.',seeMenu:'Poglej meni',
+ legal:'Za informacije o alergenih prosimo povprašajte osebje ali si oglejte pisni seznam alergenov. Številke ob jedeh označujejo alergene. Zaradi sezonskih sprememb in razpoložljivosti sestavin si pridržujemo pravico do sprememb cen brez predhodnega obvestila. Vse cene so končne in vključujejo DDV.',
+  cT:'Pridi na burger',cWhere:'Kje smo',cCall:'Pokliči nas:',cHours:'Odpiralni čas',mapBtn:'Odpri v Google Zemljevidih →',deliv:'Ne moreš priti? Dostavljamo tudi prek',delivShort:'Dostava:',
+ days:['Ponedeljek','Torek','Sreda','Četrtek','Petek','Sobota','Nedelja'],closed:'zaprto',openW:'Odprto',closedW:'Zaprto',until:'danes do ',opens:'odpremo ',today:'danes ob ',at:' ob ',
+ cats:{burg:'Drip burgerji',dog:'Drip dogi',fing:'Da se malo pocedi',fries:'Drip krompirček',top:'Topingi',ext:'Dodatki'},base:'Izberi svojo osnovo'},
+en:{callBtn:'Call',abK:'About us',abT:'A burger made with a chef’s precision',ab1:'DRIP started with a simple idea shared by three friends, Jan, Tadej and Jaka: make a burger you remember. We opened our doors in Koper in January 2026 and have followed the same rule since day one. No shortcuts and no compromises on ingredients.',ab2:'We build every burger with the same care we would give a restaurant plate. We make our meat, sauces and sides ourselves, because quality starts with the basics.',abCap:'Jan, Tadej and Jaka, the founders of DRIP',abQ:'Good food should be juicy. So good it drips.',chK:'Chef and co-founder',ch1:'Jaka was born in Koper and won MasterChef Slovenia in 2018. He gained experience at a Michelin-starred restaurant in London and in Slovenian Michelin kitchens, then spent three years as a private chef on a luxury yacht. He came home with a clear goal: to offer Koper top-quality food in a relaxed setting.',st1:'winner of MasterChef Slovenia',st2:'experience in Michelin-starred kitchens',st3b:'3 years',st3:'private chef on a luxury yacht',w1:'Local wherever possible',w1t:'We use 100% Slovenian beef and work with local suppliers we know personally.',w2:'Made in house',w2t:'All our sauces are made in house from our own recipes. Vegetables are local and fresh.',w3:'No pretending',w3t:'We don’t build an image, we build flavour. We are who we are, and you can taste it.',abRetro:'We serve DRIP inside Retro caffe at Ferrarska ulica 3, where you can take your time over a burger and a drink.',cRetro:'We serve inside Retro caffe.',draft:'<b>Draft for review.</b> Texts are placeholders.',tHome:'Home',tMenu:'Menu',tAbout:'About',tContact:'Contact',rWolt:'rating on Wolt',rGoogle:'guest rating on Google',rBeef:'Slovenian beef',
+ pastT:'They were here',pastP:'Our past limited editions. Some were so good they stayed on the menu.',
+ leTag:'Coming soon',leSoon:'The next limited edition',leP:'Every few weeks we make a burger that isn’t on the menu. Only for a short time. Follow us on Instagram and TikTok so you don’t miss it.',leNow:'Only for a short time',onMenu:'Now on the menu',
+ visT:'Best straight off the griddle.',visP:'A burger is at its best in the first few minutes, while the meat is juicy and the cheese still drips. That’s why we invite you to eat it with us, at Retro caffe.',bandK:'Ferrarska ulica 3, Koper',route:'Directions',hoursBtn:'Opening hours',visit:'Visit us',
+ s1:'So good,',s2:'it drips.',s12:'So good, it drips.',seeMenu:'See the menu',
+ legal:'For allergen information please ask our staff or see the written allergen list. Numbers next to dishes indicate allergens. Due to seasonal changes we reserve the right to change prices without notice. All prices are final and include VAT.',
+  cT:'Come for a burger',cWhere:'Find us',cCall:'Call us:',cHours:'Opening hours',mapBtn:'Open in Google Maps →',deliv:'Can’t come by? We also deliver via',delivShort:'Delivery:',
+ days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],closed:'closed',openW:'Open',closedW:'Closed',until:'today until ',opens:'we open ',today:'today at ',at:' at ',
+ cats:{burg:'Drip burgers',dog:'Drip dogs',fing:'Let it drip',fries:'Drip fries',top:'Toppings',ext:'Extras'},base:'Choose your base'},
+it:{callBtn:'Chiama',abK:'Chi siamo',abT:'Un burger con la precisione di uno chef',ab1:'DRIP nasce da un’idea semplice di tre amici, Jan, Tadej e Jaka: fare un burger che ricordi. Abbiamo aperto a Capodistria a gennaio 2026 e dal primo giorno seguiamo la stessa regola. Nessuna scorciatoia e nessun compromesso sugli ingredienti.',ab2:'Ogni burger lo componiamo con la stessa cura di un piatto al ristorante. Carne, salse e contorni li prepariamo noi, perché la qualità comincia dalle basi.',abCap:'Jan, Tadej e Jaka, i fondatori di DRIP',abQ:'Il cibo buono deve essere succoso. Così buono che cola.',chK:'Chef e cofondatore',ch1:'Jaka è di Capodistria e ha vinto MasterChef Slovenia nel 2018. Si è formato in un ristorante stellato Michelin a Londra e nelle cucine Michelin slovene, poi per tre anni è stato chef privato su uno yacht di lusso. È tornato a casa con un obiettivo chiaro: offrire a Capodistria cibo di altissima qualità in un ambiente rilassato.',st1:'vincitore di MasterChef Slovenia',st2:'esperienza in cucine stellate Michelin',st3b:'3 anni',st3:'chef privato su uno yacht di lusso',w1:'Locale, quando possibile',w1t:'Usiamo manzo sloveno al 100% e lavoriamo con fornitori locali che conosciamo di persona.',w2:'Fatto in casa',w2t:'Tutte le salse sono preparate da noi con ricette nostre. La verdura è locale e fresca.',w3:'Senza finzioni',w3t:'Non costruiamo un’immagine, costruiamo il gusto. Siamo quello che siamo, e si sente nel piatto.',abRetro:'Serviamo DRIP al Retro caffe in Ferrarska ulica 3, dove puoi prenderti il tempo per un burger e un drink.',cRetro:'Serviamo al Retro caffe.',draft:'<b>Bozza da rivedere.</b> Testi provvisori.',tHome:'Home',tMenu:'Menu',tAbout:'Chi siamo',tContact:'Contatti',rWolt:'voto su Wolt',rGoogle:'voto degli ospiti su Google',rBeef:'manzo sloveno',
+ pastT:'Sono stati qui',pastP:'Le nostre limited edition passate. Alcune erano così buone che sono rimaste nel menu.',
+ leTag:'Presto',leSoon:'La prossima limited edition',leP:'Ogni qualche settimana prepariamo un burger che non è nel menu. Solo per poco tempo. Seguici su Instagram e TikTok per non perderlo.',leNow:'Solo per poco tempo',onMenu:'Ora nel menu',
+ visT:'Il migliore è appena tolto dalla piastra.',visP:'Un burger dà il meglio nei primi minuti, quando la carne è succosa e il formaggio cola ancora. Per questo ti invitiamo a mangiarlo da noi, al Retro caffe.',bandK:'Ferrarska ulica 3, Capodistria',route:'Indicazioni',hoursBtn:'Orari',visit:'Vieni da noi',
+ s1:'Così buono,',s2:'che cola.',s12:'Così buono, che cola.',seeMenu:'Vedi il menu',
+ legal:'Informazioni sugli allergeni: si prega di chiedere al nostro personale o di consultare l’elenco scritto degli allergeni. A causa della disponibilità stagionale, ci riserviamo il diritto di modificare i piatti e i prezzi senza preavviso. Tutti i prezzi sono finali e includono l’IVA.',
+  cT:'Vieni a trovarci',cWhere:'Dove siamo',cCall:'Chiamaci:',cHours:'Orari',mapBtn:'Apri in Google Maps →',deliv:'Non puoi venire? Consegniamo anche tramite',delivShort:'Consegna:',
+ days:['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'],closed:'chiuso',openW:'Aperto',closedW:'Chiuso',until:'oggi fino alle ',opens:'apriamo ',today:'oggi alle ',at:' alle ',
+ cats:{burg:'Drip burger',dog:'Drip dog',fing:'Lasciati gocciolare un po’',fries:'Patatine Drip',top:'Topping',ext:'Extra'},base:'Scegli la tua base'}
+};
+// Real menu (from printed DRIP MENU). sl/it from the menu, en translated.
+const M={
+burg:[
+ {n:'Drip Classic',p:12.9,a:'1,3,4,6,7,9,10,11,12',sl:'<b>100 % slovenska govedina</b>, red cheddar, maslena bombetka, solata ledenka, paradižnik, hrustljava slanina, Drip Classic omaka.',it:'100% manzo sloveno, cheddar rosso, panino brioche, lattuga iceberg, pomodoro, pancetta croccante, Salsa Drip Classic.',en:'100% Slovenian beef, red cheddar, brioche bun, iceberg lettuce, tomato, crispy bacon, Drip Classic sauce.'},
+ {n:'Drip OG',p:11,a:'1,3,4,6,7,8,10,11,12',sl:'<b>Dvojni smash iz 100 % slovenske govedine</b>, red cheddar, karamelizirana čebula, maslena bombetka, Drip OG omaka.',it:'Double smash di manzo sloveno al 100%, cheddar rosso, cipolla caramellata, panino brioche, Salsa Drip OG.',en:'Double smash of 100% Slovenian beef, red cheddar, caramelised onion, brioche bun, Drip OG sauce.'},
+ {n:'Drip Truffle',p:12.9,a:'1,3,6,7,10,11,12',sl:'<b>Dvojni smash iz 100 % slovenske govedine</b>, edamec, Drip tartufova omaka, karamelizirana čebula, rukola, maslena bombetka.',it:'Double smash di manzo sloveno al 100%, formaggio Edamer, salsa al tartufo Drip, cipolla caramellata, rucola, panino brioche.',en:'Double smash of 100% Slovenian beef, Edam, Drip truffle sauce, caramelised onion, rocket, brioche bun.'},
+ {n:'Spicy Drip',p:12,a:'1,3,6,7,10,11,12',sl:'<b>Dvojni smash iz 100 % slovenske govedine</b>, red cheddar, jalapeño, hrustljava čebula, hrustljava slanina, Spicy Drip omaka, maslena bombetka.',it:'Double smash di manzo sloveno al 100%, cheddar rosso, jalapeño, cipolla croccante, pancetta croccante, Salsa Spicy Drip, panino brioche.',en:'Double smash of 100% Slovenian beef, red cheddar, jalapeño, crispy onion, crispy bacon, Spicy Drip sauce, brioche bun.'},
+ {n:'Crispy Drip',p:11.5,a:'1,3,4,6,7,8,10,11,12',sl:'<b>Sočen korejski piščanec</b>, coleslaw, kisle kumarice, maslena bombetka, Drip Crispy omaka, BBQ glazura.',it:'Pollo succoso in stile coreano, coleslaw, cetriolini, panino brioche, Salsa Drip Crispy, glassa BBQ.',en:'Juicy Korean-style chicken, coleslaw, pickles, brioche bun, Drip Crispy sauce, BBQ glaze.'},
+ {n:'Drip Pulled Pork',p:11.5,a:'1,3,6,7,10,11,12',sl:'<b>12 ur počasi kuhana trgana svinjina</b>, red cheddar, kisle kumarice, coleslaw, Smoky BBQ Drip omaka, maslena bombetka.',it:'Maiale sfilacciato cotto lentamente per 12 ore, cheddar rosso, cetriolini, coleslaw, Salsa Smoky BBQ Drip, panino brioche.',en:'Pulled pork slow-cooked for 12 hours, red cheddar, pickles, coleslaw, Smoky BBQ Drip sauce, brioche bun.'},
+ {n:'Drip Philly Cheese',p:12.5,a:'1,3,6,7,10,11',sl:'<b>100 % slovenska govedina</b>, Drip gorčica, karamelizirana čebula, dvojni cheddar sir, bavarska štručka.',it:'100% manzo sloveno, senape Drip, cipolla caramellata, doppio cheddar, panino bavarese.',en:'100% Slovenian beef, Drip mustard, caramelised onion, double cheddar, Bavarian roll.'}],
+dog:[
+ {n:'Drip Shrimp Dog',p:11.5,a:'1,2,3,4,6,7,9,10,11,12',sl:'<b>Sočni repki kozic</b>, solata ledenka, rdeča čebula v kisu, hrustljava čebulica, Drip Super omaka.',it:'Code di gambero succose, lattuga iceberg, cipolla rossa marinata, cipolla croccante, Salsa Drip Super.',en:'Juicy shrimp tails, iceberg lettuce, pickled red onion, crispy onion, Drip Super sauce.'},
+ {n:'Drip Dog – SLO Edition',p:10.5,a:'1,3,4,6,7,9,10,11,12',sl:'<b>Domača klobasa</b>, zelje, hrustljavi ocvirki, sir Tolminc, Drip SLO omaka.',it:'Salsiccia artigianale, cavolo, ciccioli croccanti, formaggio Tolminc, Salsa Drip SLO.',en:'Homemade sausage, sauerkraut, crispy pork cracklings, Tolminc cheese, Drip SLO sauce.'}],
+fing:[
+ {n:'Drip Crispy Fingers',p:9.5,a:'1,3,4,6,7,9,10,11,12',sl:'<b>Hrustljavi trakci korejskega piščanca</b>, coleslaw, kisle kumarice, Drip Crispy omaka.',it:'Striscioline croccanti di pollo coreano, coleslaw, cetriolini, Salsa Drip Crispy.',en:'Crispy Korean chicken strips, coleslaw, pickles, Drip Crispy sauce.'}],
+fries:[
+ {n:{sl:'Navaden krompirček',it:'Patatine classiche',en:'Classic fries'},p:3.9,a:'1,3,4,6,7,8,10,11,12'},
+ {n:{sl:'Sladki krompirček',it:'Patatine di patate dolci',en:'Sweet potato fries'},p:4.9,a:'1,3,4,6,7,8,10,11,12'}],
+top:[
+ {n:{sl:'Cheddar & hrustljava slanina',it:'Cheddar e pancetta croccante',en:'Cheddar & crispy bacon'},p:.6,plus:1},
+ {n:{sl:'Tartufova omaka & hrustljava čebulica',it:'Salsa al tartufo e cipolla croccante',en:'Truffle sauce & crispy onion'},p:.8,plus:1},
+ {n:{sl:'Limonin aioli, parmezan & peteršilj',it:'Aioli al limone, parmigiano e prezzemolo',en:'Lemon aioli, parmesan & parsley'},p:.6,plus:1},
+ {n:{sl:'Zelišča & česen',it:'Erbe aromatiche e aglio',en:'Herbs & garlic'},p:.6,plus:1}],
+ext:[
+ {n:{sl:'Coleslaw',it:'Coleslaw',en:'Coleslaw'},p:1.2,a:'3,4,6,7,9,10,11,12'},
+ {n:{sl:'Kisle kumarice',it:'Cetriolini',en:'Pickles'},p:.8},
+ {n:{sl:'Red cheddar',it:'Cheddar rosso',en:'Red cheddar'},p:1.2},
+ {n:{sl:'Sir Tolminc',it:'Formaggio Tolminc',en:'Tolminc cheese'},p:1.5},
+ {n:{sl:'Karamelizirana čebula',it:'Cipolla caramellata',en:'Caramelised onion'},p:.8},
+ {n:{sl:'Hrustljava čebulica',it:'Cipolla croccante',en:'Crispy onion'},p:.8},
+ {n:{sl:'Domača klobasa',it:'Salsiccia artigianale',en:'Homemade sausage'},p:2.5},
+ {n:{sl:'Ekstra meso (100 % slovenska govedina)',it:'Hamburger extra (100% manzo sloveno)',en:'Extra patty (100% Slovenian beef)'},p:3.9},
+ {n:{sl:'Ekstra meso (korejski piščanec)',it:'Carne extra (pollo in stile coreano)',en:'Extra Korean chicken'},p:3.5},
+ {n:{sl:'Ekstra Drip omaka',it:'Salsa Drip extra',en:'Extra Drip sauce'},p:.5},
+ {n:{sl:'Brezglutenska bombetka',it:'Panino senza glutine',en:'Gluten-free bun'},p:2}]
+};
+// Current limited edition: set to {img:'l-xxx',name:'...',dates:'1. 1. – 14. 1.',sl:'...',en:'...',it:'...'} when one is running; null shows "coming soon".
+const LIMITED=null;
+const PAST=[
+ {img:'l-bao',n:'Drip Bao',d:'21. 7. – 2. 8.'},
+ {img:'l-beefroll',n:'Beef Roll',d:'26. 5. – 6. 6.'},
+ {img:'l-truffle',n:'Truffle Drip',d:'21. 4. – 2. 5.',menu:1},
+ {img:'l-spicy',n:'Spicy Drip',d:'17. 3. – 28. 3.',menu:1},
+ {img:'l-pork',n:'Drip Pork',d:'17. 2. – 28. 2.',menu:1}];
+const SL={
+sl:[{v:'classic.mp4',img:'v-classic',k:'DRIP Koper',h:'Tako dobro,<br><span>da se pocedi.</span>',p:'Burgerji iz 100 % slovenske govedine, narejeni s chefovsko natančnostjo.'},
+ {img:'h-spicy',k:'Smash na plošči',h:'Hrustljav <span>rob.</span>',p:'Meso stisnemo na vroči plošči: tanek, hrustljav rob in sočna sredina.'},
+ {img:'h-crispy',k:'Naše omake',h:'Vsak ima <span>svojo.</span>',p:'Omake delamo sami. Vsak burger ima svojo Drip omako.'},
+ {img:'h-og',k:'DRIP Koper',h:'Pridi <span>k nam.</span>',p:'Burger je najboljši vroč, takoj s plošče. Od torka do sobote.'}],
+en:[{k:'DRIP Koper',h:'So good,<br><span>it drips.</span>',p:'Burgers made from 100% Slovenian beef, with a chef’s precision.'},{k:'Smashed on the griddle',h:'Crispy <span>edge.</span>',p:'We smash the beef on a hot griddle: thin crispy edge, juicy middle.'},{k:'Our sauces',h:'Each one <span>its own.</span>',p:'We make our sauces ourselves. Every burger has its own Drip sauce.'},{k:'DRIP Koper',h:'Come <span>by.</span>',p:'A burger is best hot, straight off the griddle. Tuesday to Saturday.'}],
+it:[{k:'DRIP Capodistria',h:'Così buono,<br><span>che cola.</span>',p:'Burger di manzo sloveno al 100%, con la precisione di uno chef.'},{k:'Smash sulla piastra',h:'Bordo <span>croccante.</span>',p:'Schiacciamo la carne sulla piastra rovente: bordo sottile e croccante, cuore succoso.'},{k:'Le nostre salse',h:'Ognuno <span>la sua.</span>',p:'Le salse le facciamo noi. Ogni burger ha la sua salsa Drip.'},{k:'DRIP Capodistria',h:'Vieni <span>da noi.</span>',p:'Il burger è più buono caldo, appena tolto dalla piastra. Da martedì a sabato.'}]
+};
+const H=[null,['11:00','21:00'],['11:00','21:00'],['11:00','21:00'],['11:00','22:00'],['12:00','22:00'],null];
+let L='sl',C='burg',cur=0,timer;
+try{const s=localStorage.getItem('drip-lang');if(T[s])L=s}catch(e){}
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const nm=x=>typeof x.n==='string'?x.n:x.n[L];
+
+function carousel(){
+ const t=T[L];
+ $('#slides').innerHTML=SL.sl.map((b,i)=>{const o=Object.assign({},b,SL[L][i]);const H1=i?'h2':'h1';
+  return `<div class="slide" role="group" aria-label="${i+1} / ${SL.sl.length}">${b.v?`<video src="video/${b.v}" poster="img/${b.img}.jpg" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="img/${b.img}.jpg" alt="Burger DRIP" ${i>1?'loading="lazy"':''}>`}
+  <div class="cap"><div class="wrap"><p class="k">${o.k}</p><${H1}>${o.h}</${H1}><p>${o.p}</p><div class="btns"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=DRIP+Burger+Ferrarska+ulica+3+Koper">${t.visit}</a><a class="btn o" href="#meni">${t.seeMenu}</a></div></div></div></div>`}).join('');
+ $('#dots').innerHTML=SL.sl.map((_,i)=>`<i class="${i===cur?'on':''}"></i>`).join('');
+}
+function go(i){const s=$('#slides');cur=(i+SL.sl.length)%SL.sl.length;s.scrollTo({left:cur*s.clientWidth})}
+function auto(){clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if($('#v-domov').classList.contains('on'))go(cur+1)},5500)}
+$('#slides').addEventListener('scroll',()=>{const s=$('#slides'),i=Math.round(s.scrollLeft/s.clientWidth);if(i!==cur){cur=i;document.querySelectorAll('#dots i').forEach((d,k)=>d.className=k===i?'on':'')}},{passive:true});
+$('#prev').addEventListener('click',()=>{go(cur-1);auto()});
+$('#next').addEventListener('click',()=>{go(cur+1);auto()});
+$('#slides').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);auto()}if(e.key==='ArrowLeft'){go(cur-1);auto()}});
+$('#slides').addEventListener('pointerdown',auto);
+
+function limited(){
+ const t=T[L],x=LIMITED;
+ $('#le').innerHTML=x
+  ?`<div class="pic"><img src="img/${x.img}.jpg" alt="${x.name}"></div><div class="txt"><span class="tag">${t.leNow}</span><h3>${x.name}</h3><div class="dates">${x.dates}</div><p>${x[L]||x.sl}</p><div class="btns"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=DRIP+Burger+Ferrarska+ulica+3+Koper">${t.visit}</a></div></div>`
+  :`<div class="pic"><div class="soon">DRIP<br>???</div></div><div class="txt"><span class="tag">${t.leTag}</span><h3>${t.leSoon}</h3><p>${t.leP}</p><div class="btns"><a class="btn g" href="https://www.instagram.com/dripburger.official/">Instagram</a><a class="btn o" href="https://www.tiktok.com/@dripburgerofficial">TikTok</a></div></div>`;
+ $('#past').innerHTML=PAST.map(f=>`<figure class="fl"><div class="im"><img src="img/${f.img}.jpg" alt="Flyer ${f.n}" loading="lazy">${f.menu?`<span class="badge">${t.onMenu}</span>`:''}</div><figcaption><b>${f.n}</b><span>${f.d}</span></figcaption></figure>`).join('');
+}
+const pastBy=d=>{const p=$('#past');p.scrollBy({left:d*(p.firstElementChild.offsetWidth+14),behavior:'smooth'})};
+$('#pp').addEventListener('click',()=>pastBy(-1));$('#pf').addEventListener('click',()=>pastBy(1));
+
+function menu(){
+ const t=T[L];
+ $('#cats').innerHTML=Object.keys(t.cats).map(k=>`<button data-c="${k}" aria-pressed="${k===C}">${t.cats[k]}</button>`).join('');
+ const sec=k=>{const it=M[k],small=!['burg','dog','fing'].includes(k);
+  const rows=it.map(x=>`<div class="it"><div class="t"><h4>${nm(x)}</h4><span class="lead"></span><span class="p">${x.plus?'+ ':''}${eur(x.p)}</span></div>${x.sl?`<p>${x[L]}</p>`:(L!=='it'&&x.n.it?`<p>${x.n.it}</p>`:'')}${x.a?`<div class="al">${x.a}</div>`:''}</div>`).join('');
+  return `<div id="m-${k}"><div class="mh"><h3>${t.cats[k]}</h3>${k==='fries'?`<i>${t.base}</i>`:''}</div><div class="list${small?' small':''}">${rows}</div></div>`};
+ $('#menu').innerHTML=Object.keys(M).map(sec).join('');
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C=b.dataset.c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x===b));const el=document.getElementById('m-'+C);if(el)el.scrollIntoView({behavior:'smooth'})});
+
+function nowLj(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
+const mins=s=>+s.slice(0,2)*60+ +s.slice(3);
+function hours(){
+ const t=T[L],n=nowLj();
+ $('#hours').innerHTML=t.days.map((d,i)=>`<tr class="${i===n.d?'today':''}"><td>${d}</td><td>${H[i]?H[i].join(' – '):t.closed}</td></tr>`).join('');
+ const h=H[n.d],open=h&&n.m>=mins(h[0])&&n.m<mins(h[1]);let txt;
+ if(open)txt=t.until+h[1];else if(h&&n.m<mins(h[0]))txt=t.opens+t.today+h[0];else{let i=1;while(!H[(n.d+i)%7])i++;const k=(n.d+i)%7;txt=t.opens+t.days[k].toLowerCase()+t.at+H[k][0]}
+ $('#dot').className='dot'+(open?' on':'');$('#nowb').textContent=open?t.openW:t.closedW;$('#nowtxt').textContent=txt;
+}
+function lang(l){
+ L=l;document.documentElement.lang=l;try{localStorage.setItem('drip-lang',l)}catch(e){}
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v)e.innerHTML=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ carousel();limited();menu();hours();requestAnimationFrame(()=>go(cur));
+}
+$('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lang(b.dataset.l)});
+
+const VIEWS=['domov','meni','o-nas','kontakt'];
+function route(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'domov';
+ VIEWS.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+ document.body.classList.toggle('on-domov',v==='domov');
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+ if(v==='domov')requestAnimationFrame(()=>go(cur));
+}
+{const hd=document.querySelector('header');const hro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px'));hro.observe(hd)}
+addEventListener('hashchange',route);
+lang(L);route();auto();setInterval(hours,60000);
+}
+</script>
+</body>
+</html>
